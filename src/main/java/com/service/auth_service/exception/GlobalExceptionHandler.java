@@ -27,7 +27,12 @@ public class GlobalExceptionHandler {
 		pd.setProperty("errors",errors);
 		return pd;
 	}
-   
+	 @ExceptionHandler(InvalidCredentialsException.class)
+	    public ProblemDetail handleInvalidCredentials(InvalidCredentialsException ex) {
+	        ProblemDetail pd = ProblemDetail.forStatusAndDetail(HttpStatus.UNAUTHORIZED, ex.getMessage());
+	        pd.setTitle("Authentication failed");
+	        return pd;
+	    }
 	
 	
 }
